@@ -1,1 +1,407 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a64d79">
+<title>Fio de Praia Ateliê</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff8fa;
+ color:#49343e;
+}
+header{
+ background:#a64d79;
+ color:white;
+ padding:25px 15px;
+ text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+nav{
+ display:flex;
+ overflow-x:auto;
+ background:#fff;
+ padding:10px;
+ gap:8px;
+ box-shadow:0 2px 8px #0001;
+}
+nav button{
+ border:0;
+ background:#f4e3eb;
+ color:#853b60;
+ padding:12px;
+ border-radius:20px;
+ white-space:nowrap;
+ font-weight:bold;
+}
+nav button.active{background:#a64d79;color:white}
+main{padding:15px;max-width:750px;margin:auto}
+section{display:none}
+section.active{display:block}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 2px 10px #0000000d;
+}
+h2{color:#a64d79;margin-top:0}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #e4cbd7;
+ border-radius:9px;
+ margin:6px 0 13px;
+ font-size:15px;
+ background:#fff;
+}
+label{font-size:14px;font-weight:bold}
+button.action{
+ background:#a64d79;
+ color:white;
+ border:0;
+ padding:12px 16px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.danger{background:#b94343}
+button.secondary{background:#ead5df;color:#793653}
+.item{
+ border:1px solid #f0dce5;
+ padding:13px;
+ border-radius:10px;
+ margin-top:10px;
+}
+.item p{margin:6px 0}
+.valor{color:#a64d79;font-weight:bold}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.stat{
+ background:#f9edf2;
+ padding:15px;
+ border-radius:12px;
+ text-align:center;
+}
+.stat strong{display:block;font-size:21px;color:#a64d79}
+small{color:#806b75}
+footer{text-align:center;padding:20px;color:#987b89}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🧶 Fio de Praia Ateliê</h1>
+<p>Organizando sonhos feitos à mão ❤️</p>
+</header>
+
+<nav>
+<button class="active" onclick="abrir('inicio',this)">Início</button>
+<button onclick="abrir('encomendas',this)">Encomendas</button>
+<button onclick="abrir('calculadora',this)">Calculadora</button>
+<button onclick="abrir('pagamentos',this)">Pagamentos</button>
+<button onclick="abrir('clientes',this)">Clientes</button>
+</nav>
+
+<main>
+
+<section id="inicio" class="active">
+<div class="card">
+<h2>Bem-vinda ao seu ateliê! 🌷</h2>
+<p>Gerencie suas encomendas, clientes e pagamentos em um só lugar.</p>
+<div class="grid">
+<div class="stat">
+<strong id="totalPedidos">0</strong>
+<small>Encomendas</small>
+</div>
+<div class="stat">
+<strong id="totalClientes">0</strong>
+<small>Clientes</small>
+</div>
+<div class="stat">
+<strong id="totalReceber">R$ 0,00</strong>
+<small>A receber</small>
+</div>
+<div class="stat">
+<strong id="totalRecebido">R$ 0,00</strong>
+<small>Recebido</small>
+</div>
+</div>
+</div>
+</section>
+
+<section id="encomendas">
+<div class="card">
+<h2>Nova encomenda 🌸</h2>
+<input id="clientePedido" placeholder="Nome da cliente">
+<input id="produtoPedido" placeholder="Produto / peça">
+<label>Data da encomenda</label>
+<input id="dataPedido" type="date">
+<label>Prazo de entrega</label>
+<input id="prazoPedido" type="date">
+<label>Valor total (R$)</label>
+<input id="valorPedido" type="number" step="0.01" placeholder="0,00">
+<label>Valor já pago (R$)</label>
+<input id="pagoPedido" type="number" step="0.01" placeholder="0,00">
+<select id="statusPedido">
+<option value="Em produção">Em produção</option>
+<option value="Aguardando início">Aguardando início</option>
+<option value="Pronto">Pronto</option>
+<option value="Entregue">Entregue</option>
+</select>
+<textarea id="obsPedido" placeholder="Observações"></textarea>
+<button class="action" onclick="salvarPedido()">Salvar encomenda</button>
+</div>
+
+<div class="card">
+<h2>Minhas encomendas</h2>
+<div id="listaPedidos"></div>
+</div>
+</section>
+
+<section id="calculadora">
+<div class="card">
+<h2>Calculadora de preços 🧮</h2>
+<label>Custo dos materiais (R$)</label>
+<input id="material" type="number" step="0.01" placeholder="0,00">
+<label>Horas trabalhadas</label>
+<input id="horas" type="number" step="0.5" placeholder="0">
+<label>Valor da sua hora (R$)</label>
+<input id="horaValor" type="number" step="0.01" placeholder="0,00">
+<label>Outros custos (R$)</label>
+<input id="outros" type="number" step="0.01" placeholder="0,00">
+<label>Lucro desejado (%)</label>
+<input id="lucro" type="number" placeholder="30">
+<button class="action" onclick="calcular()">Calcular preço</button>
+<div class="item">
+<p>Seu preço sugerido:</p>
+<h2 id="resultado">R$ 0,00</h2>
+</div>
+</div>
+</section>
+
+<section id="pagamentos">
+<div class="card">
+<h2>Controle financeiro 💰</h2>
+<div id="resumoPagamentos"></div>
+</div>
+</section>
+
+<section id="clientes">
+<div class="card">
+<h2>Cadastrar cliente 💗</h2>
+<input id="nomeCliente" placeholder="Nome da cliente">
+<input id="telefoneCliente" placeholder="Telefone">
+<textarea id="obsCliente" placeholder="Observações"></textarea>
+<button class="action" onclick="salvarCliente()">Cadastrar cliente</button>
+</div>
+<div class="card">
+<h2>Lista de clientes</h2>
+<div id="listaClientes"></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+Fio de Praia Ateliê © 2026<br>
+Feito com carinho e crochê 🧶
+</footer>
+
+<script>
+const carregar = (chave) => {
+ try {
+  return JSON.parse(localStorage.getItem(chave)) || [];
+ } catch {
+  return [];
+ }
+};
+
+let pedidos = carregar("pedidosAtelie");
+let clientes = carregar("clientesAtelie");
+
+function moeda(valor){
+ return Number(valor || 0).toLocaleString("pt-BR",{
+  style:"currency",currency:"BRL"
+ });
+}
+
+function salvarDados(){
+ localStorage.setItem("pedidosAtelie",JSON.stringify(pedidos));
+ localStorage.setItem("clientesAtelie",JSON.stringify(clientes));
+ atualizar();
+}
+
+function abrir(id,botao){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ botao.classList.add("active");
+ atualizar();
+}
+
+function salvarPedido(){
+ const cliente=document.getElementById("clientePedido").value.trim();
+ const produto=document.getElementById("produtoPedido").value.trim();
+ const valor=Number(document.getElementById("valorPedido").value);
+ const pago=Number(document.getElementById("pagoPedido").value);
+
+ if(!cliente || !produto || valor<=0){
+  alert("Preencha cliente, produto e valor.");
+  return;
+ }
+ if(pago<0 || pago>valor){
+  alert("Confira o valor já pago.");
+  return;
+ }
+
+ pedidos.push({
+  id:Date.now(),
+  cliente,produto,
+  data:dataPedido.value,
+  prazo:prazoPedido.value,
+  valor,pago,
+  status:statusPedido.value,
+  obs:obsPedido.value
+ });
+
+ salvarDados();
+ document.querySelectorAll("#encomendas input,#encomendas textarea").forEach(i=>i.value="");
+ statusPedido.value="Em produção";
+ alert("Encomenda cadastrada! ❤️");
+}
+
+function editarPedido(id){
+ const p=pedidos.find(x=>x.id===id);
+ if(!p)return;
+ const pago=prompt("Quanto já foi pago? (R$)",p.pago);
+ if(pago===null)return;
+ const novo=Number(pago);
+ if(!Number.isFinite(novo)||novo<0||novo>p.valor){
+  alert("Valor inválido.");
+  return;
+ }
+ p.pago=novo;
+ salvarDados();
+}
+
+function mudarStatus(id){
+ const p=pedidos.find(x=>x.id===id);
+ if(!p)return;
+ const status=prompt("Digite: Aguardando início, Em produção, Pronto ou Entregue",p.status);
+ if(status===null)return;
+ const permitidos=["Aguardando início","Em produção","Pronto","Entregue"];
+ if(!permitidos.includes(status)){
+  alert("Status não reconhecido.");
+  return;
+ }
+ p.status=status;
+ salvarDados();
+}
+
+function excluirPedido(id){
+ if(confirm("Deseja excluir esta encomenda?")){
+  pedidos=pedidos.filter(p=>p.id!==id);
+  salvarDados();
+ }
+}
+
+function salvarCliente(){
+ const nome=nomeCliente.value.trim();
+ if(!nome){
+  alert("Digite o nome da cliente.");
+  return;
+ }
+ clientes.push({
+  id:Date.now(),
+  nome,
+  telefone:telefoneCliente.value,
+  obs:obsCliente.value
+ });
+ nomeCliente.value="";
+ telefoneCliente.value="";
+ obsCliente.value="";
+ salvarDados();
+ alert("Cliente cadastrada! 💗");
+}
+
+function excluirCliente(id){
+ if(confirm("Excluir esta cliente?")){
+  clientes=clientes.filter(c=>c.id!==id);
+  salvarDados();
+ }
+}
+
+function calcular(){
+ const custo=Number(material.value)+
+ Number(horas.value)*Number(horaValor.value)+
+ Number(outros.value);
+ const percentual=Number(lucro.value);
+ const preco=custo+(custo*percentual/100);
+ resultado.textContent=moeda(preco);
+}
+
+function atualizar(){
+ totalPedidos.textContent=pedidos.length;
+ totalClientes.textContent=clientes.length;
+
+ const recebido=pedidos.reduce((s,p)=>s+Number(p.pago),0);
+ const receber=pedidos.reduce((s,p)=>s+Number(p.valor)-Number(p.pago),0);
+
+ totalReceber.textContent=moeda(receber);
+ totalRecebido.textContent=moeda(recebido);
+
+ listaPedidos.innerHTML=pedidos.length ? pedidos.map(p=>`
+ <div class="item">
+  <strong>${escapar(p.cliente)}</strong>
+  <p>${escapar(p.produto)}</p>
+  <p>Prazo: ${p.prazo || "Não informado"}</p>
+  <p>Status: <b>${escapar(p.status)}</b></p>
+  <p>Valor: <span class="valor">${moeda(p.valor)}</span></p>
+  <p>Pago: ${moeda(p.pago)} | Falta: ${moeda(p.valor-p.pago)}</p>
+  <p>${escapar(p.obs || "")}</p>
+  <button class="action secondary" onclick="editarPedido(${p.id})">Atualizar pagamento</button>
+  <button class="action secondary" onclick="mudarStatus(${p.id})">Alterar status</button>
+  <button class="action danger" onclick="excluirPedido(${p.id})">Excluir</button>
+ </div>
+ `).join(""):"<p>Nenhuma encomenda cadastrada.</p>";
+
+ listaClientes.innerHTML=clientes.length ? clientes.map(c=>`
+ <div class="item">
+  <strong>${escapar(c.nome)}</strong>
+  <p>Telefone: ${escapar(c.telefone || "Não informado")}</p>
+  <p>${escapar(c.obs || "")}</p>
+  <button class="action danger" onclick="excluirCliente(${c.id})">Excluir</button>
+ </div>
+ `).join(""):"<p>Nenhuma cliente cadastrada.</p>";
+
+ resumoPagamentos.innerHTML=`
+ <p>Total recebido: <strong class="valor">${moeda(recebido)}</strong></p>
+ <p>Total a receber: <strong class="valor">${moeda(receber)}</strong></p>
+ <p>Total em encomendas: <strong>${moeda(recebido+receber)}</strong></p>
+ `;
+}
+
+function escapar(valor){
+ return String(valor ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
+
